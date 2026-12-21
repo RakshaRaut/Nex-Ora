@@ -9,7 +9,6 @@ services:
       API_PREFIX: api/v1
       DATABASE_URL: postgresql://nexora:nexora@postgres:5432/nexora
       JWT_ACCESS_SECRET: development-access-secret-change-me
-      JWT_REFRESH_SECRET: development-refresh-secret-change-me
       CORS_ORIGIN: http://localhost:5173
     depends_on:
       postgres:
