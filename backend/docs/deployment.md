@@ -26,6 +26,11 @@ These variables are required by the production Compose stack:
 | `DATABASE_URL` | Prisma connection string; use the Compose service hostname `db` |
 | `JWT_ACCESS_SECRET` | Access-token signing key; at least 32 characters in production |
 
+PostgreSQL applies `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` only when initializing
+an empty data directory. Changing them in `.env` does not update credentials in an existing volume.
+For an existing deployment, inspect the actual superuser and rotate its password through an
+authenticated PostgreSQL session; never remove the volume to resolve an authentication error.
+
 Optional variables have defaults in `docker-compose.yml`: `FRONTEND_PORT` (`8080`),
 `CORS_ORIGIN` (`http://localhost:8080`), `VITE_API_BASE_URL` (`/api/v1`),
 `VITE_USE_DEMO_AUTH` (`false`), `VITE_USE_DEMO_ERP_DATA` (`false`), and
